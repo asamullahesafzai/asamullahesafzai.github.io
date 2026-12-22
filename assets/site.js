@@ -110,4 +110,36 @@
   /* ---------- Year ---------- */
   var year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
+
+  /* ---------- Profile photo lightbox ---------- */
+  var avatarBtn = document.getElementById("avatarBtn");
+  var lightbox = document.getElementById("lightbox");
+  var lightboxClose = document.getElementById("lightboxClose");
+  var lastFocus = null;
+
+  function openLightbox() {
+    if (!lightbox) return;
+    lastFocus = document.activeElement;
+    lightbox.hidden = false;
+    document.body.style.overflow = "hidden";
+    if (lightboxClose) lightboxClose.focus();
+  }
+
+  function closeLightbox() {
+    if (!lightbox || lightbox.hidden) return;
+    lightbox.hidden = true;
+    document.body.style.overflow = "";
+    if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+  }
+
+  if (avatarBtn && lightbox) {
+    avatarBtn.addEventListener("click", openLightbox);
+    if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", function (e) {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeLightbox();
+    });
+  }
 })();

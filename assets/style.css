@@ -714,6 +714,7 @@
   }
   .contact-card p { color: var(--muted); max-width: 46ch; margin: 0 auto 32px; }
   .contact-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 34px; }
+  .contact-actions:last-child { margin-bottom: 0; }
 
   .socials { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
   .socials a {

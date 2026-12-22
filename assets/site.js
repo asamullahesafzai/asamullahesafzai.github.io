@@ -28,17 +28,41 @@
   /* ---------- Nav: scrolled state + scroll progress ---------- */
   var nav = document.getElementById("nav");
   var progress = document.getElementById("progress");
+  var navScrolled = null;
+  var updateActiveNav = null;
 
   function onScroll() {
-    if (nav) nav.classList.toggle("scrolled", window.scrollY > 12);
+    var y = window.scrollY || window.pageYOffset || 0;
+
+    if (nav) {
+      var isScrolled = y > 12;
+      if (isScrolled !== navScrolled) {
+        navScrolled = isScrolled;
+        nav.classList.toggle("scrolled", isScrolled);
+      }
+    }
 
     if (progress) {
       var max = document.documentElement.scrollHeight - window.innerHeight;
-      var pct = max > 0 ? (window.scrollY / max) * 100 : 0;
-      progress.style.width = pct.toFixed(2) + "%";
+      var pct = max > 0 ? Math.min(Math.max(y / max, 0), 1) : 0;
+      progress.style.transform = "scaleX(" + pct.toFixed(4) + ")";
     }
   }
-  window.addEventListener("scroll", onScroll, { passive: true });
+
+  /* Run scroll work at most once per animation frame. */
+  var scrollQueued = false;
+  function onScrollFrame() {
+    scrollQueued = false;
+    onScroll();
+    if (updateActiveNav) updateActiveNav();
+  }
+  function requestScrollFrame() {
+    if (scrollQueued) return;
+    scrollQueued = true;
+    window.requestAnimationFrame(onScrollFrame);
+  }
+  window.addEventListener("scroll", requestScrollFrame, { passive: true });
+  window.addEventListener("resize", requestScrollFrame, { passive: true });
   onScroll();
 
   /* ---------- Mobile menu ---------- */
@@ -85,7 +109,7 @@
       return document.getElementById(l.getAttribute("href").slice(1));
     }).filter(Boolean);
 
-    var setActive = function () {
+    updateActiveNav = function () {
       if (!sections.length) return;
       var y = window.scrollY + 140;
       var current = "";
@@ -103,8 +127,7 @@
       });
     };
 
-    window.addEventListener("scroll", setActive, { passive: true });
-    setActive();
+    updateActiveNav();
   }
 
   /* ---------- Year ---------- */

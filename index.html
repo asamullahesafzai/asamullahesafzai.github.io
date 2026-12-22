@@ -105,9 +105,9 @@
 
       <aside class="hero-card reveal" style="--delay:.25s" aria-label="Quick facts">
         <div class="avatar-row">
-          <div class="avatar">
-            <img src="https://avatars.githubusercontent.com/u/277767164?v=4" alt="Asamullah" width="56" height="56" referrerpolicy="no-referrer" />
-          </div>
+          <button class="avatar avatar-btn" id="avatarBtn" type="button" aria-label="View full profile photo" aria-haspopup="dialog">
+            <img src="assets/profile.jpg" alt="Asamullah" width="56" height="56" />
+          </button>
           <div>
             <div class="avatar-name">Asamullah</div>
             <div class="avatar-role">BS Cyber Security · AWKUM</div>
@@ -460,6 +460,14 @@
     <a href="#top">Back to top ↑</a>
   </div>
 </footer>
+
+<!-- ============ PROFILE PHOTO LIGHTBOX ============ -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Profile photo" hidden>
+  <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close photo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+  <img class="lightbox-img" src="assets/profile.jpg" alt="Asamullah — full profile photo" width="800" height="800" />
+</div>
 
 <script src="assets/site.js" defer></script>
 </body>

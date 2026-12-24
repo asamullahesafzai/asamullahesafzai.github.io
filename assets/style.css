@@ -369,7 +369,20 @@
     margin: 0 0 32px;
   }
 
-  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 44px; }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+
+  .hero-links { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-bottom: 38px; }
+  .hero-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--muted);
+    transition: color 0.2s ease;
+  }
+  .hero-links a:hover { color: var(--text); }
+  .hero-links svg { width: 15px; height: 15px; }
 
   .hero-stats {
     display: flex;
@@ -872,11 +885,13 @@
 .cert-teaser-main h3 { font-size: 1.06rem; font-weight: 600; margin-bottom: 4px; }
 .cert-teaser-main p { margin: 0; font-size: 0.88rem; color: var(--muted); }
 .cert-teaser .btn { flex: 0 0 auto; }
+.cert-connect-actions { display: flex; flex-wrap: wrap; gap: 10px; flex: 0 0 auto; }
 
 @media (max-width: 720px) {
   .page-hero { padding-top: calc(var(--nav-h) + 64px); padding-bottom: 72px; }
   .cert-teaser { align-items: flex-start; }
-  .cert-teaser .btn { width: 100%; }
+  .cert-teaser > .btn, .cert-connect-actions { width: 100%; }
+  .cert-connect-actions .btn { flex: 1 1 auto; }
 }
 
 /* ============ PROFILE PHOTO LIGHTBOX ============ */
